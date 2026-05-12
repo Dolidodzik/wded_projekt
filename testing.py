@@ -25,7 +25,7 @@ print(input_df.dtypes)
 print("\n===============\n")
 print("wykonuję algorytm dyskretyzujacy:")
 start = time.perf_counter()
-result_df, result_cuts = algorithm.discretization(input_df)
+result_df = algorithm.discretization(input_df)
 end = time.perf_counter()
 
 algorithm_time = end - start
@@ -35,16 +35,13 @@ print("\nZdyskretyzowana ramka danych:")
 print(result_df)
 print(result_df.dtypes)
 
-print("\nCięcia:")
-for col, cuts in result_cuts.items():
-    print(f"{col}: {cuts}")
+# sprawdzenie tego co w pdf, żeby było wszystko to co jest w pdf:
 
-print(f"\nOutput zapisany do {CSV_FILE_OUTPUT}:")
-result_df.to_csv(CSV_FILE_OUTPUT, index=False)
+# 0. sprawdzenie i odrzucenie algorytmu który nie spełnia reguły poprawności algorytmu z pdf odpowiedni handling tego
+# 1. wypisanie konfliktow tak jak jest w pdf
+# 2. wypisanie liczby konfliktow tak jak jest w pdf
 
-# sprawdzenie czy cięcia są poprawne (to co jest w ramce zgadza się ze zwróconym result_cuts)
-
-# sprawdzenie ile mamy w sumie cięć
-
-# sprawdzanie czy cięcia dobrze zależą od parametru decyzyjnego
-
+# Sprawdzenie algo dyskretyzującego po:
+# Liczbie przedziałów
+# Czasie wykonania
+# Ilości konfliktów
